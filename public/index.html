@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Biblioteca digital com 300 e-books incríveis por apenas R$5,90. Conhecimento acessível em Desenvolvimento Pessoal, Tecnologia, Finanças e muito mais." />
+  <meta name="theme-color" content="#080b14" />
+  <title>E-Book Hub · 300 E-books por R$5,90</title>
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="E-Book Hub · 300 E-books por R$5,90" />
+  <meta property="og:description" content="Biblioteca digital com 300 e-books incríveis. Pague com Pix em segundos." />
+  <meta property="og:type" content="website" />
+
+  <!-- Favicon inline SVG -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%237c6af7'/><path d='M8 8h16v3H8zm0 6h16v3H8zm0 6h10v3H8z' fill='white'/></svg>" />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="/css/style.css" />
+
+  <!-- Tailwind CSS (via CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            accent: { DEFAULT: '#7c6af7', light: '#9b8bff', dark: '#5b4ad9' },
+            glass: { DEFAULT: 'rgba(255,255,255,0.04)', hover: 'rgba(255,255,255,0.07)' },
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- GSAP (GreenSock) para animações -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+  <!-- Preconnect para performance -->
+  <link rel="preconnect" href="https://picsum.photos" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+</head>
+
+<body class="dark">
+
+  <!-- ════════════════════════════════════════
+       HEADER
+  ════════════════════════════════════════ -->
+  <header>
+    <div class="header-inner">
+      <!-- Logo -->
+      <a href="/" class="logo">
+        <div class="logo-icon">
+          <i data-lucide="book-open"></i>
+        </div>
+        E-Book<span>Hub</span>
+      </a>
+
+      <!-- Busca -->
+      <div class="header-search">
+        <i data-lucide="search" class="search-icon"></i>
+        <input
+          type="search"
+          id="search-input"
+          placeholder="Buscar e-books, categorias..."
+          autocomplete="off"
+        />
+      </div>
+
+      <!-- Badge segurança -->
+      <div class="header-tag">
+        <i data-lucide="shield-check" class="w-4 h-4"></i>
+        Pix Seguro
+      </div>
+    </div>
+  </header>
+
+  <!-- ════════════════════════════════════════
+       HERO
+  ════════════════════════════════════════ -->
+  <section class="hero">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      Biblioteca Digital · Acesso Imediato
+    </div>
+
+    <h1 class="hero-title">
+      300 E-books Premium<br />
+      por <span class="gradient-text">apenas R$5,90</span>
+    </h1>
+
+    <p class="hero-subtitle">
+      Conteúdo de qualidade em Desenvolvimento Pessoal, Tecnologia,
+      Finanças e muito mais. Pague com Pix e receba na hora.
+    </p>
+
+    <!-- Stats -->
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-number">300+</div>
+        <div class="stat-label">E-books</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">10</div>
+        <div class="stat-label">Categorias</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">R$5,90</div>
+        <div class="stat-label">Preço Único</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">100%</div>
+        <div class="stat-label">Digital</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════
+       NAVEGAÇÃO DE CATEGORIAS
+  ════════════════════════════════════════ -->
+  <nav id="category-nav" aria-label="Categorias de e-books"></nav>
+
+  <!-- ════════════════════════════════════════
+       CATÁLOGO DE E-BOOKS
+  ════════════════════════════════════════ -->
+  <main class="catalog-section">
+    <div class="catalog-header">
+      <h2 class="catalog-title">Catálogo Completo</h2>
+      <span id="result-count" class="text-sm text-gray-500">300 e-books encontrados</span>
+    </div>
+
+    <!-- Grid de cards -->
+    <div id="ebooks-grid" role="list" aria-label="Lista de e-books"></div>
+
+    <!-- Botão Load More -->
+    <div class="load-more-wrap">
+      <button
+        id="load-more-btn"
+        class="load-more-btn hidden"
+        onclick="loadMore()"
+      >
+        <i data-lucide="chevrons-down" class="w-5 h-5"></i>
+        Carregar mais e-books
+      </button>
+    </div>
+  </main>
+
+  <!-- ════════════════════════════════════════
+       FOOTER
+  ════════════════════════════════════════ -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">E-Book<span>Hub</span></div>
+      <p class="footer-desc">Sua biblioteca digital de conhecimento por um preço acessível.</p>
+
+      <div class="footer-security">
+        <div class="security-badge">
+          <i data-lucide="shield-check"></i>
+          Pagamento Seguro
+        </div>
+        <div class="security-badge">
+          <i data-lucide="zap"></i>
+          Entrega Imediata
+        </div>
+        <div class="security-badge">
+          <i data-lucide="lock"></i>
+          Criptografado
+        </div>
+        <div class="security-badge">
+          <i data-lucide="badge-check"></i>
+          Conteúdo Verificado
+        </div>
+      </div>
+
+      <p class="footer-copy">
+        &copy; 2025 E-Book Hub. Todos os direitos reservados.
+        Pagamentos processados via Pix com segurança máxima.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ════════════════════════════════════════
+       MODAL DE PAGAMENTO
+  ════════════════════════════════════════ -->
+  <div id="payment-modal" class="hidden" role="dialog" aria-modal="true" aria-label="Finalizar compra">
+    <div id="modal-content">
+
+      <!-- Fechar modal -->
+      <button id="close-modal" class="modal-close" aria-label="Fechar">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <!-- Cabeçalho com info do livro -->
+      <div class="modal-header">
+        <div class="modal-book-info">
+          <img id="modal-book-cover" src="" alt="Capa do e-book" />
+          <div class="modal-book-meta">
+            <p id="modal-book-category" class="modal-book-cat"></p>
+            <h3 id="modal-book-title" class="modal-book-name"></h3>
+            <div class="modal-price-tag">
+              <i data-lucide="tag" class="w-4 h-4"></i>
+              <span id="modal-book-price">R$ 5,90</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── STEP 1: Formulário ── -->
+      <div id="modal-step-form">
+        <div class="modal-form">
+          <p class="text-sm text-gray-400 font-medium">Dados para a nota fiscal (opcional)</p>
+
+          <div class="form-group">
+            <label class="form-label" for="buyer-name">Nome</label>
+            <input
+              type="text"
+              id="buyer-name"
+              class="form-input"
+              placeholder="Seu nome completo"
+              autocomplete="name"
+            />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="buyer-email">E-mail</label>
+            <input
+              type="email"
+              id="buyer-email"
+              class="form-input"
+              placeholder="seu@email.com"
+              autocomplete="email"
+            />
+          </div>
+
+          <button id="confirm-payment-btn" class="confirm-btn">
+            <i data-lucide="qr-code" class="w-5 h-5"></i>
+            Gerar QR Code Pix
+          </button>
+
+          <p class="text-center text-xs text-gray-500 mt-1">
+            <i data-lucide="lock" class="w-3 h-3 inline"></i>
+            Pagamento 100% seguro via Pix
+          </p>
+        </div>
+      </div>
+
+      <!-- ── STEP 2: Loading ── -->
+      <div id="modal-step-loading" class="modal-loading hidden">
+        <div class="loading-spinner"></div>
+        <p class="loading-text">Gerando seu QR Code Pix...</p>
+        <p class="text-xs text-gray-600 mt-2">Aguarde alguns segundos</p>
+      </div>
+
+      <!-- ── STEP 3: QR Code ── -->
+      <div id="modal-step-qr" class="modal-qr hidden">
+        <p class="qr-title">
+          <i data-lucide="check-circle" class="w-5 h-5 inline text-green-400"></i>
+          QR Code Gerado!
+        </p>
+        <p class="qr-subtitle">Escaneie o código abaixo com seu app de banco</p>
+
+        <div class="qr-code-wrap">
+          <img id="qr-code-img" src="" alt="QR Code Pix" />
+        </div>
+
+        <!-- Pix Copia e Cola -->
+        <div id="pix-copy-section" class="pix-copy-section hidden">
+          <p class="pix-copy-label">Pix Copia e Cola</p>
+          <div class="pix-copy-row">
+            <input type="text" id="pix-copy-paste" readonly />
+            <button id="copy-pix-btn" class="copy-btn" onclick="copyPixCode()">
+              <i data-lucide="copy" class="w-4 h-4"></i>
+              Copiar
+            </button>
+          </div>
+        </div>
+
+        <!-- Timer de expiração -->
+        <div class="timer-section">
+          <i data-lucide="clock" class="w-4 h-4"></i>
+          <span>Expira em</span>
+          <span id="pix-timer" class="font-bold">60:00</span>
+        </div>
+
+        <p class="text-xs text-gray-500 mt-4 px-4">
+          Após a confirmação do pagamento, você receberá o e-book no e-mail cadastrado.
+        </p>
+      </div>
+
+      <!-- ── STEP 4: Erro ── -->
+      <div id="modal-step-error" class="modal-error hidden">
+        <div class="error-icon">
+          <i data-lucide="alert-circle" class="w-7 h-7"></i>
+        </div>
+        <h3 class="error-title">Ops! Algo deu errado</h3>
+        <p id="error-message">Erro ao gerar o QR Code. Tente novamente.</p>
+        <button class="retry-btn" onclick="resetModal()">
+          <i data-lucide="refresh-cw" class="w-4 h-4 inline mr-1"></i>
+          Tentar Novamente
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════
+       SCRIPTS
+  ════════════════════════════════════════ -->
+  <!-- 1. Catálogo de 300 e-books (deve vir antes do app.js) -->
+  <script src="/js/catalog.js"></script>
+
+  <!-- 2. Lógica principal da aplicação -->
+  <script src="/js/app.js"></script>
+
+  <!-- 3. Renderiza ícones Lucide após o DOM estar pronto -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
